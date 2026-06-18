@@ -1,0 +1,458 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Serif+Bengali:wght@100..900&display=swap");
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+@import "swiper/css/free-mode";
+
+/* =========================
+   Tailwind Theme Tokens
+   Tailwind CSS v4
+========================= */
+
+@theme {
+  /* Brand Colors */
+  --color-primary: #16423c;
+  --color-secondary: #ede6b3;
+
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f4f4f8;
+
+  /* Text Colors */
+  --color-text-primary: #111827;
+  --color-text-secondary: #31465d;
+  --color-text-blue: #2563eb;
+  --color-text-red: #dc2626;
+  --color-text-gray: #6b7280;
+  --color-text-inverse: #ffffff;
+
+  /* Soft UI Colors */
+  --color-border-soft: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --color-blue-soft: #eff6ff;
+  --color-red-soft: #fef2f2;
+
+  /* Font Family */
+  --font-english: "Inter", Arial, sans-serif;
+  --font-bangla: "Noto Serif Bengali", serif;
+  --font-main: "Inter", "Noto Serif Bengali", Arial, sans-serif;
+  --font-code: "Courier New", monospace;
+}
+
+/* =========================
+   Project Global Theme
+========================= */
+
+:root {
+  /* =========================
+     Global Color System
+  ========================= */
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f4f8;
+
+  --color-primary: #16423c;
+  --color-secondary: #f8f4ca;
+
+  /* Text Color System */
+  --text-primary: #111827;
+  --text-secondary: #31465d;
+  --text-blue: #2563eb;
+  --text-red: #dc2626;
+  --text-gray: #6b7280;
+  --text-inverse: #ffffff;
+
+  /* Soft UI Color System */
+  --border-soft: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --border-blue-soft: color-mix(in srgb, var(--text-blue) 18%, transparent);
+  --border-red-soft: color-mix(in srgb, var(--text-red) 18%, transparent);
+  --bg-blue-soft: #eff6ff;
+  --bg-red-soft: #fef2f2;
+
+  /* Optional Alias */
+  --primary: var(--color-primary);
+  --secondary: var(--color-secondary);
+
+  /* =========================
+     Global Font System
+  ========================= */
+
+  --font-english: "Inter", Arial, sans-serif;
+  --font-bangla: "Noto Serif Bengali", serif;
+  --font-main: var(--font-english), var(--font-bangla), Arial, sans-serif;
+  --font-code: "Courier New", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-primary);
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family: var(--font-main);
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* =========================
+   Manual Font Helpers
+========================= */
+
+/*
+  Important:
+  Do not use :lang(bn) globally when <html lang="bn"> is used.
+  Otherwise the whole website will force Bangla font,
+  and English font will not work properly.
+*/
+
+.font-english,
+.font-en {
+  font-family: var(--font-english) !important;
+}
+
+.font-bangla,
+.font-bn {
+  font-family: var(--font-bangla) !important;
+}
+
+.font-main {
+  font-family: var(--font-main) !important;
+}
+
+.font-mono {
+  font-family: var(--font-code) !important;
+}
+
+/* =========================
+   Global Selection
+========================= */
+
+::selection {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+/* =========================
+   Reusable Brand Helpers
+========================= */
+
+.brand-primary {
+  color: var(--color-primary);
+}
+
+.brand-secondary {
+  color: var(--color-secondary);
+}
+
+.brand-bg-primary {
+  background-color: var(--bg-primary);
+}
+
+.brand-bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.brand-bg-color-primary {
+  background-color: var(--color-primary);
+}
+
+.brand-bg-color-secondary {
+  background-color: var(--color-secondary);
+}
+
+.bg-page-primary {
+  background-color: var(--bg-primary);
+}
+
+.bg-page-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-color-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-color-secondary {
+  background-color: var(--color-secondary);
+}
+
+/* =========================
+   Reusable Text Color Helpers
+========================= */
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-blue {
+  color: var(--text-blue);
+}
+
+.text-red {
+  color: var(--text-red);
+}
+
+.text-gray {
+  color: var(--text-gray);
+}
+
+.text-inverse {
+  color: var(--text-inverse);
+}
+
+.bg-blue-soft {
+  background-color: var(--bg-blue-soft);
+}
+
+.bg-red-soft {
+  background-color: var(--bg-red-soft);
+}
+
+.border-soft {
+  border-color: var(--border-soft);
+}
+
+.border-brand-primary {
+  border-color: var(--color-primary);
+}
+
+.border-brand-primary-soft {
+  border-color: var(--border-soft);
+}
+
+.border-blue-soft {
+  border-color: var(--border-blue-soft);
+}
+
+.border-red-soft {
+  border-color: var(--border-red-soft);
+}
+
+.text-brand-primary {
+  color: var(--color-primary);
+}
+
+.text-brand-secondary {
+  color: var(--color-secondary);
+}
+
+/* =========================
+   Global Links
+========================= */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-main);
+}
+
+/* =========================
+   Slider1 CSS
+========================= */
+
+.slider-one-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.slider-one-swiper .swiper-slide {
+  width: 100%;
+  overflow: hidden;
+}
+
+.slider-one-swiper .swiper-wrapper {
+  transition-timing-function: ease-in-out;
+}
+
+.slider-one-swiper .swiper-pagination {
+  bottom: 14px !important;
+}
+
+.slider-one-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  opacity: 0.85;
+  transition: all 0.3s ease;
+}
+
+.slider-one-swiper .swiper-pagination-bullet-active {
+  width: 26px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  opacity: 1;
+}
+
+/* Hide default Swiper arrows because Slider1 uses custom arrows */
+.slider-one-swiper .swiper-button-next,
+.slider-one-swiper .swiper-button-prev {
+  display: none !important;
+}
+
+/* =========================
+   Banner Slider CSS
+========================= */
+
+.banner-slider-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-slider-swiper .swiper-wrapper {
+  transition-timing-function: ease-in-out;
+}
+
+.banner-slider-swiper .swiper-pagination {
+  bottom: 18px !important;
+}
+
+.banner-slider-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  opacity: 0.85;
+  transition: all 0.3s ease;
+}
+
+.banner-slider-swiper .swiper-pagination-bullet-active {
+  width: 28px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  opacity: 1;
+}
+
+/* =========================
+   Notice Board Slider CSS
+========================= */
+
+.notice-board-swiper {
+  width: 100%;
+}
+
+.notice-board-swiper .swiper-slide {
+  height: auto;
+}
+
+.notice-board-swiper .swiper-wrapper {
+  transition-timing-function: ease-in-out;
+}
+
+/* =========================
+   Courses Slider CSS
+========================= */
+
+.courses-swiper {
+  width: 100%;
+  padding-bottom: 40px !important;
+}
+
+.courses-swiper .swiper-wrapper {
+  align-items: stretch;
+  transition-timing-function: ease-in-out;
+}
+
+.courses-swiper .swiper-slide {
+  height: auto;
+}
+
+.courses-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+.courses-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: var(--color-secondary);
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.courses-swiper .swiper-pagination-bullet-active {
+  width: 26px;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+/* =========================
+   Better Scrollbar
+========================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-primary) 80%, black);
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--bg-secondary);
+}
+
+/* =========================
+   Responsive Fix
+========================= */
+
+@media (max-width: 640px) {
+  .slider-one-swiper .swiper-pagination {
+    bottom: 10px !important;
+  }
+
+  .slider-one-swiper .swiper-pagination-bullet,
+  .banner-slider-swiper .swiper-pagination-bullet,
+  .courses-swiper .swiper-pagination-bullet {
+    width: 7px;
+    height: 7px;
+  }
+
+  .slider-one-swiper .swiper-pagination-bullet-active,
+  .banner-slider-swiper .swiper-pagination-bullet-active,
+  .courses-swiper .swiper-pagination-bullet-active {
+    width: 22px;
+  }
+
+  .banner-slider-swiper .swiper-pagination {
+    bottom: 10px !important;
+  }
+}
